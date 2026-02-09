@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merve'ye Özel</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            background-color: #ffffff;
+            transition: background-color 2s ease;
+            overflow: hidden;
+        }
+
+        /* Başlangıç Yazıları */
+        .text-overlay {
+            position: absolute;
+            font-size: 2.5rem;
+            color: #333;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 2s ease;
+            width: 80%;
+        }
+
+        /* Mektup Konteynırı */
+        .letter-container {
+            display: none;
+            position: relative;
+            width: 500px; /* Biraz daha genişlettik */
+            height: 350px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Dış Zarf */
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #fdf5e6;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            z-index: 5;
+            transition: transform 1.5s ease, opacity 1s ease;
+            cursor: pointer;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 250px solid transparent;
+            border-right: 250px solid transparent;
+            border-top: 180px solid #ece0c8;
+            z-index: 10;
+            transform-origin: top;
+            transition: transform 0.8s ease;
+        }
+
+        /* İçteki Not Kağıdı (Artık Daha Büyük ve Orantılı) */
+        .not-kagidi {
+            position: absolute;
+            width: 85%; /* Zarfın içinden çıkarken zarfa uygun başlar */
+            height: auto;
+            min-height: 250px;
+            background: #fffdfa;
+            padding: 40px;
+            box-sizing: border-box;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            z-index: 2;
+            opacity: 0;
+            transition: all 2s cubic-bezier(0.4, 0, 0.2, 1); /* Daha yumuşak geçiş */
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #333;
+            border: 1px solid #f2e8d5;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        /* Efektler */
+        .open-flap { transform: rotateX(180deg); z-index: 1; }
+        
+        /* Not Kağıdı Çıktığında Boyutlanır ve Büyür */
+        .letter-slide-up { 
+            transform: translateY(-50px) scale(1.15); /* Hem yukarı çıkar hem de %15 büyür */
+            opacity: 1; 
+            z-index: 15; 
+            font-size: 1.2rem; /* Yazı fontu da büyür */
+            width: 95%; /* Çıktığında daha geniş bir alana yayılır */
+        }
+
+        .envelope-fall { transform: translateY(800px); opacity: 0; }
+        .visible { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <div id="text1" class="text-overlay">seninle 5. Ayımız</div>
+    <div id="text2" class="text-overlay">iyi ki sen</div>
+
+    <div id="letterContainer" class="letter-container">
+        <div id="flap" class="envelope-flap"></div>
+        <div id="envelopeBody" class="envelope"></div>
+        <div id="notKagidi" class="not-kagidi">
+            <span style="font-size: 1.5rem; font-weight: bold; display: block; margin-bottom: 20px; color: #b58d67;">
+                Sevgili Merve,
+            </span>
+            Seninle koca bir 5 ay geçirdik ve bu 5 ayın içinde çokça fazla şey yaşadık ama yaşadığımız bütün her şeyin içinde sen vardın ve iyi ki vardın. Her zaman yanımdaydın ve destekçimdin, ben de aynı şekilde destek olmaya çalıştım. Üzüleceksem seninle, güleceksem seninle gülmeyi tercih ederim. İyi ki hayatımdasın, iyi ki yanımdasın, iyi ki hayatımdasın.
+        </div>
+    </div>
+
+    <script>
+        const text1 = document.getElementById('text1');
+        const text2 = document.getElementById('text2');
+        const container = document.getElementById('letterContainer');
+        const flap = document.getElementById('flap');
+        const notKagidi = document.getElementById('notKagidi');
+        const envelopeBody = document.getElementById('envelopeBody');
+
+        // Giriş Animasyonu
+        setTimeout(() => {
+            text1.classList.add('visible'); 
+            setTimeout(() => {
+                text1.classList.remove('visible'); 
+                setTimeout(() => {
+                    text2.classList.add('visible'); 
+                    setTimeout(() => {
+                        text2.classList.remove('visible'); 
+                        setTimeout(() => {
+                            document.body.style.backgroundColor = "#111"; // Siyah geçiş
+                            setTimeout(() => {
+                                document.body.style.backgroundColor = "#ffffff"; 
+                                container.style.display = "flex"; 
+                            }, 2000);
+                        }, 1500);
+                    }, 2500);
+                }, 1500);
+            }, 2500);
+        }, 1000);
+
+        // Mektubu Açma
+        envelopeBody.addEventListener('click', () => {
+            flap.classList.add('open-flap'); 
+            
+            setTimeout(() => {
+                notKagidi.classList.add('letter-slide-up'); // Not büyüyerek çıkar
+                envelopeBody.classList.add('envelope-fall'); // Zarf düşer
+                flap.classList.add('envelope-fall');
+            }, 800);
+        });
+    </script>
+</body>
+</html>
